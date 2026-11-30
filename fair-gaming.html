@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1830">
+<title>Michigan Fair Gaming Initiative</title>
+<style>
+:root{--navy:#0b1830;--navy2:#132746;--blue:#1f5c9d;--blue2:#2c78bd;--gold:#d8b66a;--paper:#f4f6f9;--ink:#17243a;--muted:#627087;--line:#dce3ec;--white:#fff;--green:#19734d;--shadow:0 12px 35px rgba(10,25,48,.10);--tap:54px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button,a{touch-action:manipulation}a{color:#145b9a}.app{max-width:1180px;margin:auto;min-height:100vh}.top{background:linear-gradient(120deg,#08152b,#163a62 72%,#1d4d79);color:white;padding:max(22px,env(safe-area-inset-top)) max(clamp(16px,4vw,42px),env(safe-area-inset-right)) 24px max(clamp(16px,4vw,42px),env(safe-area-inset-left));position:relative;overflow:hidden}.top:after{content:"";position:absolute;width:290px;height:290px;border:1px solid #ffffff20;border-radius:50%;right:-85px;top:-135px;box-shadow:0 0 0 28px #ffffff09,0 0 0 58px #ffffff06}.brand{display:flex;gap:14px;align-items:center;position:relative;z-index:1}.seal{width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);flex:none}.seal svg{width:34px;height:34px}.eyebrow{letter-spacing:.15em;text-transform:uppercase;font-size:11px;color:#e9d59f;font-weight:800}.brand h1{font-size:clamp(21px,4vw,31px);line-height:1.1;margin:3px 0 0}.tag{font-size:13px;color:#d8e5f3;margin-top:5px}.hero{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:end;margin-top:25px}.hero h2{font-size:clamp(26px,5vw,44px);line-height:1.06;margin:0 0 10px;max-width:700px}.hero p{color:#d9e6f5;max-width:650px;margin:0}.hero-art{display:flex;justify-content:flex-end;opacity:.95}.hero-art svg{width:min(100%,310px);height:auto}.notice{margin:16px clamp(12px,3vw,28px) 0;padding:13px 16px;background:#fff8e7;border:1px solid #ead6a5;border-left:5px solid var(--gold);border-radius:12px;font-size:13px;color:#604c20}.nav{display:flex;gap:8px;padding:14px clamp(12px,3vw,28px);overflow-x:auto;position:sticky;top:0;background:#f4f6f9ed;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}.nav button{min-height:46px;padding:10px 15px;border:1px solid var(--line);border-radius:12px;background:white;color:#34445c;font-weight:750;white-space:nowrap;cursor:pointer}.nav button.active{background:var(--navy);border-color:var(--navy);color:white}.content{padding:22px clamp(12px,3vw,28px) 56px}.panel{display:none}.panel.active{display:block}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 17px}.section-head h2{margin:0;font-size:clamp(23px,4vw,31px);line-height:1.2;color:var(--navy)}.section-head p{margin:5px 0 0;color:var(--muted);max-width:720px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow);min-width:0}.span12{grid-column:span 12}.span8{grid-column:span 8}.span7{grid-column:span 7}.span6{grid-column:span 6}.span5{grid-column:span 5}.span4{grid-column:span 4}.metric{min-height:142px;display:flex;flex-direction:column;justify-content:space-between}.metric .value{font-size:clamp(25px,4vw,37px);font-weight:850;letter-spacing:-.04em;color:var(--navy);line-height:1.1}.metric .label{font-size:13px;color:var(--muted);font-weight:650}.metric .source{font-size:11px;color:#7b8798;margin-top:8px}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #d7e4f2;background:#f0f6fc;color:#225783;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800}.barrow{display:grid;grid-template-columns:145px 1fr 82px;gap:10px;align-items:center;margin:13px 0;font-size:13px}.bartrack{height:12px;background:#e9eef5;border-radius:99px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#1b568e,#4d91c8);border-radius:99px}.barrow b{text-align:right;font-variant-numeric:tabular-nums}.small{font-size:12px;color:var(--muted)}h3{margin:0 0 10px;color:var(--navy);font-size:18px}p{margin:8px 0 12px}.list{padding-left:20px;margin:8px 0}.list li{margin:7px 0}.callout{padding:14px 16px;border-radius:12px;background:#eef5fc;border:1px solid #d4e5f6;margin:13px 0}.warn{background:#fff6e8;border-color:#f0d9ac;color:#674e1f}.good{background:#eff8f3;border-color:#cce6d7;color:#24583d}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:var(--tap);padding:12px 17px;border:0;border-radius:13px;background:var(--navy);color:white;font-weight:800;cursor:pointer;text-decoration:none}.btn.secondary{background:white;color:var(--navy);border:1px solid var(--line)}.btn.gold{background:#b28b3d;color:#fff}.btn.danger{background:#8b2c2c}.btn:focus,input:focus,textarea:focus,select:focus{outline:3px solid #76b7f1;outline-offset:2px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:800;color:#34445c}.field input,.field textarea,.field select{width:100%;min-height:var(--tap);border:1px solid #cbd5e1;border-radius:11px;padding:12px;background:white;color:var(--ink)}.field textarea{min-height:100px;resize:vertical}.signature-wrap{border:2px dashed #9caec2;border-radius:15px;background:#fbfcfe;padding:10px}.signature-wrap canvas{width:100%;height:210px;display:block;touch-action:none;background:linear-gradient(#fff,#fff);border-radius:9px;cursor:crosshair}.sig-hint{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:7px 3px 0}.checkline{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;margin:10px 0}.checkline input{width:24px;height:24px;flex:none;accent-color:var(--blue)}.checkline label{font-size:13px}.doc{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:#fff}.doc summary{font-weight:850;color:var(--navy);cursor:pointer;min-height:38px}.doc pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 system-ui;color:#334155;background:#f7f9fc;border:1px solid #e5eaf0;border-radius:10px;padding:13px;max-height:460px;overflow:auto}.official{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}.official:last-child{border:0}.official strong{display:block;color:var(--navy)}.official small{display:block;color:var(--muted)}.email{font-size:12px;overflow-wrap:anywhere}.footer{padding:22px clamp(16px,4vw,42px);background:var(--navy);color:#d8e4f1;font-size:12px}.footer a{color:#f0d79b}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#10233e;color:white;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:20;font-size:13px;max-width:90vw}.gloves{--tap:68px}.gloves .nav button{min-height:60px;font-size:15px}.gloves .btn{font-size:16px}.gloves .field input,.gloves .field select{font-size:18px}.gloves .checkline{padding:16px}.gloves .checkline input{width:30px;height:30px}.gloves .signature-wrap canvas{height:250px}.top-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:12px;position:relative;z-index:2}.top-actions button{background:#ffffff14;color:white;border:1px solid #ffffff45;border-radius:11px;min-height:44px;padding:8px 13px;font-weight:700}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{display:none}.span8,.span7,.span6,.span5,.span4{grid-column:span 12}.barrow{grid-template-columns:110px 1fr 72px}.section-head{display:block}.official{align-items:flex-start;flex-direction:column}.actions .btn{flex:1 1 100%}.nav{padding-top:9px;padding-bottom:9px}}
+@media print{.top,.nav,.notice,.actions,.top-actions,.footer,.no-print{display:none!important}.panel{display:block!important;page-break-after:always}.card{box-shadow:none;break-inside:avoid}.content{padding:0}.doc pre{max-height:none}}
+:root{color-scheme:light}
+.top-actions a.report{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#0b1830;border-radius:11px;min-height:44px;padding:8px 14px;font-weight:800;text-decoration:none}
+.top-actions a.report svg{width:18px;height:18px}
+.affil{margin:16px clamp(12px,3vw,28px) 0;padding:13px 16px;background:#eef4fb;border:1px solid #c9d8ea;border-left:5px solid var(--blue);border-radius:12px;font-size:14px;color:#17243a}
+.affil strong{color:var(--navy)}.affil a{font-weight:700;white-space:nowrap}
+.footer{padding-bottom:max(22px,env(safe-area-inset-bottom))}
+.sheet{position:fixed;inset:0;background:rgba(8,21,43,.55);display:flex;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
+.sheet[hidden]{display:none}
+.sheet-box{background:#fff;color:var(--ink);border-radius:18px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:20px;box-shadow:var(--shadow)}
+.sheet-box h3{margin:0 0 6px;color:var(--navy)}
+.sheet-box .row{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.sheet-box .row b{display:block;font-size:12px;color:var(--muted)}
+.sheet-box .row div{word-break:break-word;white-space:pre-wrap;font-size:14px;max-height:220px;overflow:auto}
+.sheet-box img{max-width:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+.sheet-box .actions{margin-top:10px}
+@media(min-width:760px){.sheet{align-items:center}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header class="top">
+ <div class="brand">
+  <div class="seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 26h46M14 26l18-14 18 14M15 28v20m9-20v20m16-20v20m9-20v20M10 51h44M7 56h50"/><path d="M25 35h14"/></svg></div>
+  <div><div class="eyebrow">Independent resident civic project · Not a government site</div><h1>Michigan Fair Gaming</h1><div class="tag">Fair odds · Transparent gaming · Public accountability</div></div>
+ </div>
+ <div class="top-actions"><a class="report" id="reportLink" href="mailto:neurosync2026@gmail.com?subject=Michigan%20Fair%20Gaming%20report%20%2F%20suggestion" aria-label="Send a report or suggestion by email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>Report / suggestion</a><button id="gloveToggle" type="button">☞ Glove-friendly mode: Off</button></div>
+ <div class="hero">
+  <div><h2>Know the numbers.<br>Understand the proposal.<br>Make your voice heard.</h2><p>A resident information and digital-endorsement tool covering Michigan gaming revenues, proposed consumer protections, official contacts, and the separate legal process for a statewide ballot initiative.</p></div>
+  <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 330 210" fill="none"><path d="M25 170h280M43 160h244M58 148h214M72 143V88h186v55M62 87h206L165 28 62 87Z" stroke="#d9bd7d" stroke-width="3"/><path d="M93 95v48m38-48v48m68-48v48m38-48v48M45 177h240" stroke="#d9bd7d" stroke-width="5"/><circle cx="165" cy="105" r="78" stroke="#ffffff35" stroke-width="1.5"/><path d="M165 28v-12m-8 12h16" stroke="#d9bd7d" stroke-width="3"/></svg></div>
+ </div>
+</header>
+<div class="affil" role="note"><strong>Not affiliated with any government entity.</strong> This is an independent resident project. It is not run by, endorsed by, or connected to the State of Michigan, the Michigan Gaming Control Board, the Legislature, the Secretary of State or any other government office. Official sources: <a href="https://www.michigan.gov/mgcb" target="_blank" rel="noopener">michigan.gov/mgcb</a> · <a href="https://www.legislature.mi.gov/" target="_blank" rel="noopener">legislature.mi.gov</a> · <a href="https://www.michigan.gov/sos/elections" target="_blank" rel="noopener">michigan.gov/sos/elections</a></div>
+<div class="notice"><strong>Legal notice:</strong> The signature on this page is a voluntary digital endorsement sent to public officials. It is <strong>not</strong> a certified Michigan ballot-initiative signature and is not counted toward statutory signature requirements. Do not describe it as legally binding for ballot qualification.</div>
+<nav class="nav" aria-label="Main sections">
+ <button class="active" data-tab="overview">Overview</button><button data-tab="money">Casino finances</button><button data-tab="proposal">Our proposal</button><button data-tab="documents">Documents</button><button data-tab="sign">Sign & send</button><button data-tab="officials">Officials</button><button data-tab="ballot">Ballot pathway</button><button data-tab="privacy">Privacy & sources</button>
+</nav>
+<main class="content">
+<section class="panel active" id="overview">
+ <div class="section-head"><div><h2>Michigan Fair Gaming Initiative</h2><p>A factual guide to the industry, the proposed legislation, and ways residents can participate.</p></div><span class="pill">Public information · 2025 data</span></div>
+ <div class="grid">
+  <div class="card span4 metric"><span class="label">2025 internet casino + sports betting gross receipts</span><span class="value">$3.8B</span><span class="source">MGCB reported $3.09B iGaming + $671.3M internet sports betting.</span></div>
+  <div class="card span4 metric"><span class="label">2025 state taxes and payments from online operators</span><span class="value">$624.6M</span><span class="source">Combined iGaming and internet sports betting taxes/payments.</span></div>
+  <div class="card span4 metric"><span class="label">2025 Detroit commercial casino revenue</span><span class="value">$1.28B</span><span class="source">Aggregate reported revenue from Detroit's three commercial casinos.</span></div>
+  <div class="card span7">
+   <h3>What this initiative proposes</h3>
+   <ol class="list"><li>Higher, independently researched minimum RTP standards for covered casino games.</li><li>Equal mathematical odds for players using the same game configuration.</li><li>Clear disclosures about player tracking, loyalty classifications, and targeted promotions.</li><li>Independent audits of game mathematics, random-number generation, and configuration changes.</li><li>Public reporting that separates wagers, gross receipts, adjusted gross receipts, payouts, taxes, and fees.</li><li>Review of commercial gaming tax contributions and funding for consumer protection.</li><li>Respectful compact negotiations with tribal governments on equivalent protections.</li></ol>
+  </div>
+  <div class="card span5">
+   <h3>How residents can participate</h3>
+   <p>Read the sourced information, review the proposal, sign a voluntary digital endorsement, and send a message to the relevant public offices.</p>
+   <div class="callout warn"><strong>Important:</strong> A digital endorsement does not qualify as an official ballot petition signature under the app's current design.</div>
+   <div class="actions"><button class="btn" data-goto="sign">✍ Sign the digital endorsement</button><button class="btn secondary" data-goto="ballot">⚖ Understand the ballot process</button></div>
+  </div>
+  <div class="card span12">
+   <h3>Fairness principle</h3>
+   <p><strong>Players using the same approved game version and rules should receive the same mathematical probabilities, regardless of identity, VIP status, deposits, losses, or marketing classification.</strong> Player identification may still be required for age checks, legal compliance, fraud prevention, and responsible-gambling safeguards. The proposal seeks to separate those lawful functions from game-outcome determination.</p>
+  </div>
+ </div>
+</section>
+<section class="panel" id="money">
+ <div class="section-head"><div><h2>Where the money goes</h2><p>Calendar-year 2025 figures from Michigan Gaming Control Board publications. Gross receipts are not the same as net profit.</p></div><span class="pill">Official-source figures</span></div>
+ <div class="grid">
+  <div class="card span4 metric"><span class="label">Internet gaming gross receipts</span><span class="value">$3.09B</span><span class="source">Commercial and tribal operators combined.</span></div>
+  <div class="card span4 metric"><span class="label">Internet sports betting gross receipts</span><span class="value">$671.3M</span><span class="source">Gross sports betting receipts; not total amount wagered.</span></div>
+  <div class="card span4 metric"><span class="label">Combined internet gross receipts</span><span class="value">$3.8B</span><span class="source">Rounded combined total.</span></div>
+  <div class="card span6">
+   <h3>2025 online gaming receipts</h3>
+   <div class="barrow"><span>Internet casino</span><div class="bartrack"><div class="bar" style="width:100%"></div></div><b>$3.09B</b></div>
+   <div class="barrow"><span>Sports betting</span><div class="bartrack"><div class="bar" style="width:21.7%"></div></div><b>$671.3M</b></div>
+   <p class="small">The bar lengths compare gross receipts, not operator profit or player losses.</p>
+  </div>
+  <div class="card span6">
+   <h3>Reported online taxes / payments</h3>
+   <div class="barrow"><span>To Michigan</span><div class="bartrack"><div class="bar" style="width:100%"></div></div><b>$624.6M</b></div>
+   <div class="barrow"><span>Tribal governing bodies</span><div class="bartrack"><div class="bar" style="width:11.5%"></div></div><b>$71.9M</b></div>
+   <p class="small">These are different payment categories and recipients; do not add them and label the result state tax revenue.</p>
+  </div>
+  <div class="card span6">
+   <h3>Detroit's three commercial casinos</h3>
+   <div class="value" style="font-size:34px;font-weight:850;color:#0b1830">$1.28 billion</div>
+   <p>Aggregate reported 2025 revenue for MGM Grand Detroit, MotorCity Casino, and Hollywood Casino at Greektown.</p>
+   <p><strong>State wagering taxes:</strong> approximately $102.5 million on slots and table games, plus retail sports betting tax payments.</p>
+  </div>
+  <div class="card span6">
+   <h3>How to read the terms</h3>
+   <ul class="list"><li><strong>Handle / wagers:</strong> total amount wagered, which can include money wagered multiple times.</li><li><strong>Gross receipts:</strong> reported gaming receipts before all operating costs; definition varies by gaming vertical.</li><li><strong>Adjusted gross receipts:</strong> a statutory/regulatory calculation used for tax and reporting purposes.</li><li><strong>Net profit:</strong> what remains after applicable expenses; these figures do not establish net profit.</li><li><strong>RTP:</strong> a game's theoretical long-run return, not a guarantee to an individual player.</li></ul>
+  </div>
+  <div class="card span12"><h3>Primary financial sources</h3><p><a href="https://www.michigan.gov/mgcb/news/2026/01/21/december-2025-igaming-revenue" target="_blank" rel="noopener">MGCB: December 2025 iGaming and sports betting annual totals</a></p><p><a href="https://www.michigan.gov/mgcb/news/2026/01/13/december-2025-casino-revenue" target="_blank" rel="noopener">MGCB: Detroit casino 2025 revenue and taxes</a></p><p><a href="https://www.michigan.gov/mgcb/-/media/Project/Websites/mgcb/Annual-Reports/2025/2025-MGCB-Annual-Report-Public-Final.pdf" target="_blank" rel="noopener">MGCB 2025 Annual Report (PDF)</a></p><p class="small">The app uses calendar-year 2025 results as a historical baseline. Refresh figures from MGCB releases before publishing any new annual totals.</p></div>
+ </div>
+</section>
+<section class="panel" id="proposal">
+ <div class="section-head"><div><h2>What the proposed law would do</h2><p>A resident-friendly explanation of the draft Michigan Fair Gaming and Player Protection Act.</p></div><span class="pill">Draft · Not enacted law</span></div>
+ <div class="grid">
+  <div class="card span6"><h3>01 · Minimum payout standards</h3><p>Direct the MGCB to study game categories and establish minimum theoretical RTP thresholds through public rulemaking. Require disclosure of the approved RTP configuration before play. A threshold must be based on evidence and technical review—not an invented universal percentage.</p></div>
+  <div class="card span6"><h3>02 · Equal mathematical odds</h3><p>Prohibit individualized game probabilities or hidden payout configurations based on identity, VIP status, deposits, losses, account value, or marketing classification. Same approved game version and rules must mean the same mathematical probabilities.</p></div>
+  <div class="card span6"><h3>03 · Player data transparency</h3><p>Require plain-language disclosure of data categories, purposes, retention, and sharing. Give players access to available account histories and a practical opt-out from personalized promotional marketing where legally permitted.</p></div>
+  <div class="card span6"><h3>04 · Independent audits</h3><p>Require independent examination of game math, RNG controls, configuration history, software integrity, and compliance with equal-odds requirements. Publish aggregate findings while protecting personal data and security-sensitive details.</p></div>
+  <div class="card span6"><h3>05 · Public reporting</h3><p>Standardize operator reporting of wagers, gross and adjusted gross receipts, payouts, promotions, approved RTP settings, and taxes. Explain sample size and statistical volatility so reports are not misleading.</p></div>
+  <div class="card span6"><h3>06 · Tax and public-benefit review</h3><p>Commission a fiscal study of current commercial casino and internet gaming tax structures, including graduated contributions, local allocations, regulatory costs, and funding for independent audits and responsible-gambling services.</p></div>
+  <div class="card span6"><h3>07 · Tribal sovereignty</h3><p>For tribal gaming, pursue equivalent standards through consultation and negotiated compact amendments or agreements, consistent with federal law and tribal sovereignty. Do not imply that the state can unilaterally regulate tribal casinos as if they were commercial licensees.</p></div>
+  <div class="card span6"><h3>08 · Enforcement</h3><p>Use graduated administrative remedies where authorized: corrective action, independent compliance review, game suspension, fines, and licensing consequences for serious or repeated violations.</p></div>
+  <div class="card span12"><div class="callout warn"><strong>Policy questions still requiring legislative counsel:</strong> exact minimum RTP levels; whether physical slot and table games can be covered under each applicable statute; tax rates and revenue allocation; statutory amendments; agency staffing and appropriations; and the scope of tribal compact negotiations.</div><p><strong>Current legal framework:</strong> Michigan's Lawful Internet Gaming Act, Michigan Gaming Control and Revenue Act, applicable administrative rules, tribal-state compacts, and federal Indian gaming law. This app does not replace legal advice or a formally drafted bill.</p></div>
+ </div>
+</section>
+<section class="panel" id="documents">
+ <div class="section-head"><div><h2>Campaign documents</h2><p>Copy-ready versions of the materials developed for this initiative. Each is labeled as a draft or public endorsement—not an official filed petition.</p></div></div>
+ <div class="doc"><details open><summary>Document 1 · Legislative proposal summary</summary><pre id="docBill">MICHIGAN FAIR GAMING AND PLAYER PROTECTION ACT
+Proposed legislative framework — draft for legislative counsel
+
+PURPOSE
+Establish independently verifiable fairness standards, equal mathematical winning probabilities, player-data transparency, independent audits, public payout reporting, and a review of commercial gaming tax contributions.
+
+1. SCOPE
+Apply within Michigan's lawful jurisdiction to state-licensed commercial casinos, internet gaming operators, covered gaming suppliers, and other gaming activities specifically authorized by state law. Sports wagering provisions address data and promotional practices, not casino-game RTP. Tribal gaming protections should be pursued through consultation and negotiated compact amendments consistent with federal law and tribal sovereignty.
+
+2. MINIMUM RTP
+Direct the Michigan Gaming Control Board (MGCB) to study game categories and establish minimum theoretical RTP thresholds through public rulemaking. Require disclosure of the approved RTP and the exact configuration in use before wagering. Require advance regulatory approval for configuration changes.
+
+3. EQUAL ODDS
+Prohibit individualized mathematical probabilities or undisclosed payout configurations based on customer identity, VIP status, deposits, withdrawals, gambling losses or winnings, account value, play frequency, or promotional classification. Players using the same approved game version and rules must receive the same mathematical probabilities. Preserve lawful identity verification, fraud controls, security, and responsible-gambling interventions.
+
+4. PLAYER DATA
+Require plain-language disclosure of personal and gambling data collected, purposes, retention, and sharing. Provide access to available player activity histories and a practical opt-out from personalized promotional marketing where permitted by law. Prohibit targeting promotions based on indicators of gambling vulnerability or escalating losses.
+
+5. INDEPENDENT AUDITS
+Require independent examination of RNG controls, game mathematics, configuration histories, software integrity, player-classification systems, and equal-odds compliance. Publish annual aggregate findings while protecting personal and security-sensitive information.
+
+6. PUBLIC REPORTING
+Standardize operator reports of wagers, gross receipts, adjusted gross receipts, payouts, promotional credits, approved RTP configurations, and taxes. Distinguish theoretical RTP from actual realized payout percentages and disclose statistical limitations.
+
+7. TAX REVIEW AND FUNDING
+Require a fiscal review of commercial gaming tax structures, graduated contributions, local revenue allocations, regulatory costs, and possible funding for consumer protection, responsible-gambling programs, research, and independent audits. Any tax changes require separate statutory authorization and fiscal analysis.
+
+8. TRIBAL GAMING
+Invite tribal governments to negotiate equivalent protections through lawful compact amendments or agreements. Preserve tribal sovereignty and federal jurisdiction.
+
+9. COMPLAINTS AND ENFORCEMENT
+Maintain accessible complaint channels and graduated administrative remedies, including corrective action, independent review, game suspension, fines, and licensing action where authorized.
+
+10. IMPLEMENTATION
+Require legislative counsel review, fiscal analysis, public consultation, and MGCB rulemaking within timelines established by enacted law.
+
+DRAFTING NOTE
+This is a policy framework, not an introduced or enacted bill. Legislative counsel must prepare precise amendments, verify statutory authority, determine tax mechanics, consult affected governments, and complete fiscal review.</pre><button class="btn secondary" onclick="copyElement('docBill')">▣ Copy proposal</button></details></div>
+ <div class="doc"><details><summary>Document 2 · Resident digital endorsement</summary><pre id="docPetition">MICHIGAN FAIR GAMING INITIATIVE
+FAIR ODDS · TRANSPARENT GAMING · PUBLIC ACCOUNTABILITY
+
+I support public consideration of the Michigan Fair Gaming and Player Protection Act, a proposed framework addressing:
+
+• Higher, independently researched minimum RTP standards for covered casino games.
+• Equal mathematical winning probabilities for players using the same approved game configuration and rules.
+• Clear disclosure of player tracking, loyalty classifications, and promotional targeting.
+• Independent audits of game mathematics, random-number generation, and payout configurations.
+• Public reporting that distinguishes wagers, gross receipts, adjusted gross receipts, payouts, taxes, and fees.
+• Review of commercial gaming tax contributions and support for consumer protection.
+• Good-faith negotiations with tribal governments on equivalent protections, consistent with tribal sovereignty and federal law.
+
+I understand that gambling involves financial risk, that RTP is a long-run theoretical measure rather than a guarantee of individual results, and that this digital endorsement is not an official Michigan ballot-initiative signature.
+
+I authorize the campaign app to prepare a message containing my endorsement for the public offices I select. I understand that the email application will open for my review and that I must press Send myself.</pre><button class="btn secondary" onclick="copyElement('docPetition')">▣ Copy endorsement text</button></details></div>
+ <div class="doc"><details><summary>Document 3 · Email to lawmakers</summary><pre id="docEmail">Subject: Request for legislative review — Michigan Fair Gaming and Player Protection Act
+
+Dear Michigan Legislator,
+
+I am a Michigan resident asking you to review a proposed Michigan Fair Gaming and Player Protection Act.
+
+The proposal addresses independently researched minimum return-to-player standards, equal mathematical probabilities for players using the same approved game configuration, transparency about player tracking and promotional practices, independent game audits, public reporting, and a fiscal review of commercial gaming tax contributions.
+
+I am not alleging that a particular casino has manipulated my odds. I am asking the Legislature and the Michigan Gaming Control Board to establish clear rules, investigate compliance, and publish understandable information so Michigan residents can evaluate the industry.
+
+Please consider:
+1. Referring the proposal to the appropriate committee.
+2. Requesting a technical and fiscal analysis from the MGCB and legislative staff.
+3. Considering a public hearing with consumer advocates, operators, gaming mathematicians, and tribal governments.
+4. Identifying statutory changes that could establish equal-odds and data-transparency requirements.
+
+Please let me know whether your office will review this proposal and what additional information is needed.
+
+Thank you for your time.</pre><button class="btn secondary" onclick="copyElement('docEmail')">▣ Copy email</button></details></div>
+ <div class="doc"><details><summary>Document 4 · MGCB records and policy request</summary><pre id="docFOIA">Subject: Request for public information and policy clarification — gaming fairness and player tracking
+
+Dear Michigan Gaming Control Board,
+
+I am reviewing policy questions for the Michigan Fair Gaming Initiative. Please direct this request to the appropriate office and advise which records are publicly available under Michigan FOIA.
+
+I request or seek clarification concerning:
+• Current approved theoretical RTP requirements by covered game category.
+• Whether multiple approved RTP configurations may exist for the same game and how the active configuration is disclosed.
+• Controls preventing player identity or VIP classification from changing mathematical game probabilities.
+• Audit procedures for RNG, game mathematics, software changes, and configuration histories.
+• Policies governing player tracking, promotional classification, and personalized marketing.
+• Aggregate payout and tax/payment reports that can lawfully be published.
+• Statutory or rule changes the Board believes would be needed to establish minimum RTP thresholds and independent annual fairness audits.
+
+Please identify applicable records, any fees, and any portions that must be withheld under law. I am not requesting confidential player information or security-sensitive system details.
+
+Thank you.</pre><button class="btn secondary" onclick="copyElement('docFOIA')">▣ Copy MGCB request</button></details></div>
+</section>
+<section class="panel" id="sign">
+ <div class="section-head"><div><h2>Sign the digital endorsement</h2><p>Enter your printed name first, then sign in the large signature area. You control whether to save or send your endorsement.</p></div><span class="pill">Private local storage</span></div>
+ <div class="grid">
+  <div class="card span7">
+   <h3>Signer information</h3>
+   <div class="field"><label for="fullName">Printed legal name *</label><input id="fullName" autocomplete="name" placeholder="Enter your first and last name" required></div>
+   <div class="field"><label for="city">Michigan city or township *</label><input id="city" autocomplete="address-level2" placeholder="City or township" required></div>
+   <div class="field"><label for="zip">ZIP code *</label><input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="ZIP code" required></div>
+   <div class="field"><label for="email">Email address (optional; used only to prepare your message)</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+   <div class="checkline"><input id="understand" type="checkbox"><label for="understand">I have read the proposal summary and understand that this is a voluntary digital endorsement, not an official ballot-initiative petition signature.</label></div>
+   <div class="checkline"><input id="consent" type="checkbox"><label for="consent">I authorize this app to prepare an email containing my name, location, endorsement, and signature image for the public offices I select. I will review and send it myself.</label></div>
+   <h3 style="margin-top:22px">Signature pad</h3>
+   <div class="signature-wrap"><canvas id="signature" aria-label="Signature pad. Draw your signature here."></canvas><div class="sig-hint"><span>Sign with finger or stylus. Large touch area.</span><span>Signature is stored only on this device.</span></div></div>
+   <div class="actions"><button class="btn secondary" id="clearSig">↺ Clear signature</button><button class="btn secondary" id="saveSig">▣ Save privately</button></div>
+  </div>
+  <div class="card span5">
+   <h3>Review before sending</h3>
+   <p class="small">The app stores the endorsement locally in this browser on this device. It does not upload the signature to a campaign server.</p>
+   <div class="callout"><strong>What happens when you tap Prepare email?</strong><br>You see the recipients, subject, message and your signature image to review. Open it in your email app, copy each part, or share it with the signature attached where your device supports sharing. Nothing is sent until you press Send in your own email app.</div>
+   <div class="field"><label for="recipientMode">Recipients</label><select id="recipientMode"><option value="core">Core officials and gaming regulators</option><option value="legislative">Legislative offices and committee contacts</option><option value="all">All listed public offices</option></select></div>
+   <div class="checkline"><input type="checkbox" id="attachHint" checked><label for="attachHint">Include a note reminding me to attach the saved signature PNG if I want to send the signature image.</label></div>
+   <div class="actions"><button class="btn gold" id="sendEmail">✉ Prepare email to officials</button><button class="btn secondary" id="downloadRecord">⇩ Download signed record</button><button class="btn secondary" id="downloadPng">⇩ Download signature PNG</button><button class="btn secondary" id="shareRecord">↗ Share signed record</button></div>
+   <p id="savedStatus" class="small" aria-live="polite">No saved endorsement on this device yet.</p>
+   <div class="callout warn"><strong>Privacy warning:</strong> Do not sign for another person. Do not use a shared/public device. Anyone with access to this browser profile may be able to access locally saved records.</div>
+  </div>
+ </div>
+</section>
+<section class="panel" id="officials">
+ <div class="section-head"><div><h2>Michigan public offices</h2><p>Verified public contact routes relevant to gaming oversight, elections, legislative review, and consumer protection. Officeholders and contact details can change; check official pages before sending.</p></div></div>
+ <div class="card">
+  <h3>Gaming regulator and transparency</h3>
+  <div class="official"><div><strong>Michigan Gaming Control Board</strong><small>Gaming regulation, patron disputes, FOIA, licensing and oversight</small><span class="email">MGCBweb@michigan.gov</span></div><a class="btn secondary" href="mailto:MGCBweb@michigan.gov">✉ Email</a></div>
+  <div class="official"><div><strong>MGCB Transparency Liaison — Tina Griffiths</strong><small>Public records navigation and transparency inquiries</small><span class="email">MGCB-transparencyliaison@michigan.gov</span></div><a class="btn secondary" href="mailto:MGCB-transparencyliaison@michigan.gov">✉ Email</a></div>
+  <h3 style="margin-top:22px">Legislative review and committee routing</h3>
+  <div class="official"><div><strong>Rep. Mike Hoadley — House District 99</strong><small>House Regulatory Reform Committee member; official directory lists District 99</small><span class="email">MikeHoadley@house.mi.gov</span></div><a class="btn secondary" href="mailto:MikeHoadley@house.mi.gov">✉ Email</a></div>
+  <div class="official"><div><strong>House Regulatory Reform Committee Clerk — Melissa Sweet</strong><small>Committee correspondence and hearing routing</small><span class="email">msweet@house.mi.gov</span></div><a class="btn secondary" href="mailto:msweet@house.mi.gov">✉ Email</a></div>
+  <div class="official"><div><strong>Senate Regulatory Affairs Committee</strong><small>2025–2026 chair: Sen. Jeremy Moss. Route through the Senate Secretary's public office inbox; verify current committee leadership for the 2027 session.</small><span class="email">SenSecretary@senate.michigan.gov</span></div><a class="btn secondary" href="mailto:SenSecretary@senate.michigan.gov">✉ Email</a></div>
+  <div class="official"><div><strong>Sen. Roger Hauck — District 34</strong><small>Public contact form; no direct public email address listed on official contact page</small><a href="https://www.senatorrogerhauck.com/contact/" target="_blank" rel="noopener">Official contact form</a></div><a class="btn secondary" href="https://www.senatorrogerhauck.com/contact/" target="_blank" rel="noopener">Open form ↗</a></div>
+  <h3 style="margin-top:22px">Statewide offices</h3>
+  <div class="official"><div><strong>Secretary of State — Jocelyn Benson</strong><small>Election administration and initiative-petition guidance</small><span class="email">BensonJ4@Mi.gov</span></div><a class="btn secondary" href="mailto:BensonJ4@Mi.gov">✉ Email</a></div>
+  <div class="official"><div><strong>Bureau of Elections Director — Jonathan Brater</strong><small>Election administration and petition process inquiries</small><span class="email">BraterJ@michigan.gov</span></div><a class="btn secondary" href="mailto:BraterJ@michigan.gov">✉ Email</a></div>
+  <div class="official"><div><strong>Michigan Attorney General — Department contact</strong><small>Consumer protection and legal policy inquiries; not a substitute for filing a formal complaint</small><span class="email">miag@michigan.gov</span></div><a class="btn secondary" href="mailto:miag@michigan.gov">✉ Email</a></div>
+  <div class="official"><div><strong>Governor's Office</strong><small>Official constituent contact form; no direct public email listed on the official contact page</small><a href="https://www.michigan.gov/whitmer/contact" target="_blank" rel="noopener">Official contact page · 517-335-7858</a></div><a class="btn secondary" href="https://www.michigan.gov/whitmer/contact" target="_blank" rel="noopener">Open form ↗</a></div>
+  <div class="callout warn"><strong>Important for 2027:</strong> The current 2025–2026 legislative session and officeholders' terms change. The app intentionally links to official directories rather than pretending this is a permanent or exhaustive list. Add the newly elected 2027–2028 committee chairs, leaders, and the user's own district representatives after official directories update.</div>
+  <div class="actions"><a class="btn secondary" href="https://www.legislature.mi.gov/Legislators" target="_blank" rel="noopener">Find all legislators ↗</a><a class="btn secondary" href="https://www.house.mi.gov/Committee/HREGU" target="_blank" rel="noopener">House Regulatory Reform ↗</a><a class="btn secondary" href="https://senate.michigan.gov/information/committees/all-committees/2025-2026/regulatory-affairs" target="_blank" rel="noopener">Senate Regulatory Affairs ↗</a></div>
+ </div>
+</section>
+<section class="panel" id="ballot">
+ <div class="section-head"><div><h2>How a proposal gets on the ballot</h2><p>Separate the digital public endorsement campaign from the legally regulated Michigan initiative process.</p></div><span class="pill">Election-law workflow</span></div>
+ <div class="grid">
+  <div class="card span6"><h3>Path A · Legislative sponsorship</h3><ol class="list"><li>Ask a House member and a Senator to request legislative counsel review.</li><li>Prepare precise statutory amendments and a fiscal analysis.</li><li>Obtain a bill number and committee referral.</li><li>Seek public hearings and testimony.</li><li>Secure passage by both chambers and gubernatorial action.</li></ol></div>
+  <div class="card span6"><h3>Path B · Citizen-initiated statute</h3><ol class="list"><li>Engage Michigan election counsel and the Bureau of Elections before circulation.</li><li>Finalize statutory text and the required petition summary.</li><li>Submit the proposal for the required review/approval steps.</li><li>Use official petition sheets and compliant circulators.</li><li>Collect valid signatures from qualified registered electors within the statutory time.</li><li>File on time for Board of State Canvassers review.</li></ol></div>
+  <div class="card span12"><h3>Key Michigan legal references</h3>
+   <p><a href="https://legislature.mi.gov/Laws/MCL?objectName=MCL-168-471" target="_blank" rel="noopener">MCL 168.471 — initiative filing deadline and district distribution rule</a></p>
+   <p><a href="https://legislature.mi.gov/Laws/MCL?objectName=mcl-168-482" target="_blank" rel="noopener">MCL 168.482 — petition sheet size, heading, summary, text, warning, and form</a></p>
+   <p><a href="https://legislature.mi.gov/Laws/MCL?objectName=MCL-168-477" target="_blank" rel="noopener">MCL 168.477 — Board of State Canvassers sufficiency determination</a></p>
+   <p><a href="https://legislature.mi.gov/Laws/Index?ObjectName=mcl-Act-116-of-1954" target="_blank" rel="noopener">Michigan Election Law — initiative and referendum chapter</a></p>
+   <div class="callout warn"><strong>Do not circulate the app's digital endorsement as an official ballot petition.</strong> MCL 168.482 requires prescribed petition form and the election-law process includes circulator and signature requirements. The official ballot petition must be prepared and reviewed separately. This app's digital signature is not counted toward ballot qualification.</div>
+   <p class="small">A citizen initiative may have different signature thresholds and timing depending on whether it proposes an initiated law or constitutional amendment. Confirm the current threshold, current election calendar, and filing instructions with the Bureau of Elections and qualified Michigan election counsel before launching circulation.</p>
+  </div>
+  <div class="card span12"><h3>Public education formula: explain, verify, ask</h3><div class="grid">
+   <div class="card span4" style="box-shadow:none;background:#f5f8fc"><span class="pill">1 · EXPLAIN</span><h3 style="margin-top:10px">Show the numbers</h3><p>Use official MGCB figures. Explain gross receipts, adjusted gross receipts, taxes, payments, and RTP without confusing them with casino profit or guaranteed personal returns.</p></div>
+   <div class="card span4" style="box-shadow:none;background:#f5f8fc"><span class="pill">2 · VERIFY</span><h3 style="margin-top:10px">Show the evidence</h3><p>Link original reports and statutes. Separate documented facts from questions the proposed audits are intended to answer.</p></div>
+   <div class="card span4" style="box-shadow:none;background:#f5f8fc"><span class="pill">3 · ASK</span><h3 style="margin-top:10px">Invite civic action</h3><p>Ask residents to read the proposal, decide independently whether they support it, sign a voluntary endorsement, and contact their own representatives.</p></div>
+  </div></div>
+ </div>
+</section>
+<section class="panel" id="privacy">
+ <div class="section-head"><div><h2>Privacy, limitations & sources</h2><p>Designed to minimize collection and keep signature records on the resident's device.</p></div></div>
+ <div class="grid">
+  <div class="card span6"><h3>Privacy by design</h3><ul class="list"><li>No user account or sign-in.</li><li>No analytics, ad SDK, tracking pixel, or remote database.</li><li>Endorsement data and signature image are stored in browser local storage on this device only.</li><li>Users can download their own record and signature PNG.</li><li>Users can delete the locally saved endorsement.</li><li>Email is opened in the resident's chosen email app; this app does not send in the background.</li></ul><button class="btn danger" id="deleteSaved">Delete saved endorsement from this device</button></div>
+  <div class="card span6"><h3>Important technical limitations</h3><ul class="list"><li>Browser storage may be cleared by Android or the user.</li><li>Private/incognito browsing may not retain records.</li><li>Anyone with access to an unlocked device/browser profile may see local records.</li><li>Mailto links cannot force an email provider to send or attach files automatically.</li><li>For a signature image, download the PNG and attach it in the email app after reviewing.</li><li>For production use, have a lawyer review privacy disclosures, consent, retention, and any campaign organization obligations.</li></ul></div>
+  <div class="card span12"><h3>Primary source directory</h3>
+   <p><a href="https://www.michigan.gov/mgcb" target="_blank" rel="noopener">Michigan Gaming Control Board</a></p>
+   <p><a href="https://www.michigan.gov/mgcb/about/contact-mgcb" target="_blank" rel="noopener">MGCB contact and complaint routes</a></p>
+   <p><a href="https://www.michigan.gov/mgcb/about/contact-mgcb" target="_blank" rel="noopener">MGCB FOIA and public-records information</a></p>
+   <p><a href="https://www.legislature.mi.gov/Legislators" target="_blank" rel="noopener">Michigan Legislature — legislator directory</a></p>
+   <p><a href="https://www.michigan.gov/sos/elections" target="_blank" rel="noopener">Michigan Bureau of Elections</a></p>
+   <p><a href="https://www.michigan.gov/ag/ag-contact-directory" target="_blank" rel="noopener">Michigan Department of Attorney General contact directory</a></p>
+   <p><a href="https://www.michigan.gov/whitmer/contact" target="_blank" rel="noopener">Governor's official contact page</a></p>
+   <p class="small">Official contact details in this build were checked against public Michigan government pages in November 2026. Re-verify before each campaign mailing and update the directory when the 2027–2028 legislative session begins.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="footer">Michigan Fair Gaming Initiative · Independent resident information project · Not a government agency · Not legal advice · Digital endorsements are not official ballot signatures.<br><br>Not affiliated with any government entity. Official information: <a href="https://www.michigan.gov/mgcb" target="_blank" rel="noopener">michigan.gov/mgcb</a>.<br><br>Report a problem or suggest a change: <a href="mailto:neurosync2026@gmail.com?subject=Michigan%20Fair%20Gaming%20report%20%2F%20suggestion">neurosync2026@gmail.com</a> <button class="btn secondary" type="button" id="copyReport" style="min-height:36px;padding:6px 12px;font-size:12px;margin-left:6px">Copy address</button><br><br>Built for transparency, accessible participation, and source-based public information.</footer>
+</div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<div class="sheet" id="mailSheet" hidden role="dialog" aria-modal="true" aria-labelledby="mailTitle"><div class="sheet-box">
+ <h3 id="mailTitle">Review your message</h3>
+ <p class="small">Nothing has been sent. Open it in your email app, or copy each part into any email app, then press Send yourself.</p>
+ <div class="row"><b>To</b><div id="mTo"></div><button class="btn secondary" type="button" data-copy="mTo">▣ Copy recipients</button></div>
+ <div class="row"><b>Subject</b><div id="mSubject"></div><button class="btn secondary" type="button" data-copy="mSubject">▣ Copy subject</button></div>
+ <div class="row"><b>Message</b><div id="mBody"></div><button class="btn secondary" type="button" data-copy="mBody">▣ Copy message</button></div>
+ <div class="row"><b>Signature image</b><img id="mSig" alt="Your signature"><p class="small" id="mSigNote">To include your signature, attach the signature PNG in your email app.</p></div>
+ <div class="actions"><a class="btn gold" id="mOpen" href="#">✉ Open in email app</a><button class="btn secondary" type="button" id="mShare" hidden>↗ Share with signature</button><button class="btn secondary" type="button" id="mPng">⇩ Save signature PNG</button><button class="btn secondary" type="button" id="mClose">Close</button></div>
+ <p class="small" id="mHint">If no email app opens, use the Copy buttons above.</p>
+</div></div>
+<div class="sheet" id="recordSheet" hidden role="dialog" aria-modal="true" aria-labelledby="recTitle"><div class="sheet-box">
+ <h3 id="recTitle">Your signed record</h3>
+ <p class="small">Saving files is not available here. Copy the record text instead.</p>
+ <div class="row"><div id="recText"></div></div>
+ <div class="actions"><button class="btn" type="button" data-copy="recText">▣ Copy record</button><button class="btn secondary" type="button" id="recClose">Close</button></div>
+</div></div>
+<div class="sheet" id="confirmSheet" hidden role="dialog" aria-modal="true" aria-labelledby="confTitle"><div class="sheet-box">
+ <h3 id="confTitle">Delete saved endorsement?</h3>
+ <p>This deletes the saved endorsement from this browser on this device. This cannot be undone.</p>
+ <div class="actions"><button class="btn danger" type="button" id="confYes">Delete it</button><button class="btn secondary" type="button" id="confNo">Keep it</button></div>
+</div></div>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll('.nav button')];
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='sign'&&window.__sigResize)setTimeout(window.__sigResize,30);}
+tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.goto)));
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.classList.add('hidden'),3200)}
+window.copyText=async function(s){try{await navigator.clipboard.writeText(s);toast('Copied to clipboard.')}catch(e){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied.')}catch(_){toast('Copy is not available here. Press and hold the text to copy it.')}ta.remove()}};
+window.copyElement=async function(id){const s=$(id).innerText;try{await navigator.clipboard.writeText(s);toast('Copied to clipboard.')}catch(e){const ta=document.createElement('textarea');ta.value=s;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copied.')}};
+$('gloveToggle').addEventListener('click',()=>{document.body.classList.toggle('gloves');const on=document.body.classList.contains('gloves');$('gloveToggle').textContent='☞ Glove-friendly mode: '+(on?'On':'Off');});
+const canvas=$('signature'),ctx=canvas.getContext('2d');let drawing=false,hasInk=false,last=null;
+let pendingSig=null,lastW=0,lastH=0;
+function resizeCanvas(){const rect=canvas.getBoundingClientRect();if(rect.width<2||rect.height<2)return;const dpr=Math.max(1,window.devicePixelRatio||1);const W=Math.round(rect.width*dpr),H=Math.round(rect.height*dpr);if(W===lastW&&H===lastH)return;const old=(hasInk&&canvas.width>0&&canvas.height>0)?canvas.toDataURL():pendingSig;canvas.width=W;canvas.height=H;lastW=W;lastH=H;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=2.7;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#10233e';if(old){const img=new Image();img.onload=()=>{ctx.drawImage(img,0,0,rect.width,rect.height);hasInk=true;pendingSig=null};img.src=old;}}
+window.__sigResize=resizeCanvas;
+try{new ResizeObserver(()=>{if(!drawing)resizeCanvas()}).observe(canvas)}catch(e){}
+function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;last=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;hasInk=true});
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>{drawing=false;ctx.closePath()}));
+$('clearSig').addEventListener('click',()=>{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();hasInk=false;pendingSig=null;toast('Signature pad cleared.')});
+window.addEventListener('resize',()=>{if(!drawing)resizeCanvas()});setTimeout(resizeCanvas,100);
+const STORE='michiganFairGamingEndorsement_v1';
+function getRecord(){return {printedName:$('fullName').value.trim(),city:$('city').value.trim(),zip:$('zip').value.trim(),email:$('email').value.trim(),date:new Date().toISOString(),signaturePng:canvas.toDataURL('image/png'),type:'Voluntary digital endorsement — not an official ballot petition signature',text:$('docPetition').innerText};}
+function validate(){if(!$('fullName').value.trim()||!$('city').value.trim()||!$('zip').value.trim()){toast('Enter printed name, Michigan city/township, and ZIP code.');return false}if(!$('understand').checked||!$('consent').checked){toast('Please confirm both acknowledgements before saving or sending.');return false}if(!hasInk){toast('Please draw your signature in the signature area.');return false}return true}
+function saveRecord(show=true){if(!validate())return null;const r=getRecord();try{localStorage.setItem(STORE,JSON.stringify(r));$('savedStatus').textContent='Saved on this device: '+r.printedName+' · '+new Date(r.date).toLocaleString();if(show)toast('Endorsement saved privately on this device.');return r}catch(e){toast('Device storage is unavailable or full. Download your record instead.');return r}}
+$('saveSig').addEventListener('click',()=>saveRecord());
+let hostDl=null,inHost=false;
+try{if(window.claude&&typeof window.claude.use==='function'){inHost=true;window.claude.use('downloads').then(d=>{hostDl=d}).catch(()=>{})}}catch(e){}
+function download(name,blob,fallbackText){
+ if(hostDl){hostDl.save({filename:name,data:blob}).then(()=>toast('Saved '+name+'.')).catch(e=>{const c=e&&e.code;if(c==='declined')toast('Save cancelled.');else if(c==='rate_limited')toast('A save is already waiting. Try again in a moment.');else if(fallbackText!=null)showRecord(fallbackText);else toast('Saving files is not available here. Open this page in a browser to save it.')});return}
+ if(inHost){if(fallbackText!=null)showRecord(fallbackText);else toast('Saving files is not available here. Open this page in a browser to save it.');return}
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function openSheet(id){$(id).hidden=false}function closeSheet(id){$(id).hidden=true}
+function showRecord(t){$('recText').textContent=t;openSheet('recordSheet')}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText($(b.dataset.copy).textContent)));
+$('recClose').addEventListener('click',()=>closeSheet('recordSheet'));
+$('mClose').addEventListener('click',()=>closeSheet('mailSheet'));
+document.querySelectorAll('.sheet').forEach(sh=>sh.addEventListener('click',e=>{if(e.target===sh)sh.hidden=true}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet').forEach(sh=>sh.hidden=true)});
+$('copyReport').addEventListener('click',()=>copyText('neurosync2026@gmail.com'));
+$('reportLink').addEventListener('click',()=>{setTimeout(()=>toast('No email app opened? Write to neurosync2026@gmail.com (Copy address is at the bottom of the page).'),600)});
+$('downloadPng').addEventListener('click',()=>{if(!hasInk){toast('Sign first.');return}canvas.toBlob(b=>download('michigan-fair-gaming-signature.png',b),'image/png')});
+function recordText(r){return `MICHIGAN FAIR GAMING INITIATIVE — DIGITAL ENDORSEMENT\n\nPrinted name: ${r.printedName}\nMichigan city/township: ${r.city}\nZIP: ${r.zip}\nDate signed: ${new Date(r.date).toLocaleString()}\n\n${r.text}\n\nIMPORTANT: This is a voluntary digital endorsement, not an official Michigan ballot-initiative signature. It is not counted toward statutory ballot signature requirements.\n`;}
+$('downloadRecord').addEventListener('click',()=>{const r=saveRecord(false);if(!r)return;download('michigan-fair-gaming-endorsement.txt',new Blob([recordText(r)],{type:'text/plain;charset=utf-8'}),recordText(r));if(!inHost)toast('Signed record downloaded. Signature PNG is a separate download.')});
+const recipients={
+core:['MGCBweb@michigan.gov','MGCB-transparencyliaison@michigan.gov','MikeHoadley@house.mi.gov','BensonJ4@Mi.gov','BraterJ@michigan.gov','miag@michigan.gov'],
+legislative:['MikeHoadley@house.mi.gov','msweet@house.mi.gov','SenSecretary@senate.michigan.gov'],
+all:['MGCBweb@michigan.gov','MGCB-transparencyliaison@michigan.gov','MikeHoadley@house.mi.gov','msweet@house.mi.gov','SenSecretary@senate.michigan.gov','BensonJ4@Mi.gov','BraterJ@michigan.gov','miag@michigan.gov']
+};
+let mailState=null;
+async function shareSignedEmail(){
+ const r=saveRecord(false);if(!r)return;
+ const to=recipients[$('recipientMode').value].join(',');
+ const subject='Michigan Fair Gaming Initiative — Resident Digital Endorsement';
+ let body=`I am submitting my voluntary digital endorsement of the Michigan Fair Gaming Initiative.\n\nPrinted name: ${r.printedName}\nMichigan city/township: ${r.city}\nZIP: ${r.zip}\nDate signed: ${new Date(r.date).toLocaleString()}\n\nI support public consideration of the Michigan Fair Gaming and Player Protection Act, including independently researched minimum RTP standards, equal mathematical probabilities for players using the same approved game configuration, player-data transparency, independent audits, public reporting, and a review of commercial gaming tax contributions.\n\nThis is a voluntary digital endorsement, not an official Michigan ballot-initiative signature and must not be counted toward statutory ballot signature requirements.\n\nPlease acknowledge receipt and advise how residents may participate in formal legislative review.\n\nThank you.\n${r.printedName}`;
+ const mailBody=body+($('attachHint').checked?'\n\n[Reminder to myself: attach my saved signature PNG before sending.]':'');
+ const pngBlob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+ mailState={to,subject,body,pngBlob};
+ $('mTo').textContent=to.split(',').join(', ');$('mSubject').textContent=subject;$('mBody').textContent=mailBody;
+ $('mSig').src=r.signaturePng;
+ $('mOpen').href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(mailBody);
+ let canFiles=false;try{const f=new File([pngBlob],'michigan-fair-gaming-signature.png',{type:'image/png'});canFiles=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
+ $('mShare').hidden=!canFiles;
+ openSheet('mailSheet');
+}
+$('mShare').addEventListener('click',async()=>{if(!mailState)return;const {to,subject,body,pngBlob}=mailState;const pngFile=new File([pngBlob],'michigan-fair-gaming-signature.png',{type:'image/png'});const txtFile=new File(['TO: '+to+'\n\nSubject: '+subject+'\n\n'+body],'michigan-fair-gaming-endorsement-email.txt',{type:'text/plain'});try{await navigator.share({title:subject,text:'TO: '+to+'\n\n'+body,files:[pngFile,txtFile]});toast('Shared. In your email app, check the recipients and press Send.')}catch(e){if(e.name!=='AbortError')toast('Sharing is not available here. Use Open in email app or the Copy buttons.')}});
+$('mPng').addEventListener('click',()=>{if(mailState)download('michigan-fair-gaming-signature.png',mailState.pngBlob)});
+$('mOpen').addEventListener('click',()=>{setTimeout(()=>toast('No email app opened? Use the Copy buttons above.'),600)});
+$('sendEmail').addEventListener('click',shareSignedEmail);
+$('shareRecord').addEventListener('click',async()=>{const r=saveRecord(false);if(!r)return;const txt=new File([recordText(r)],'michigan-fair-gaming-endorsement.txt',{type:'text/plain'});const pngBlob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));const png=new File([pngBlob],'michigan-fair-gaming-signature.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[txt,png]})){await navigator.share({title:'Michigan Fair Gaming endorsement',text:'Voluntary digital endorsement. Not an official ballot petition signature.',files:[txt,png]})}else if(navigator.share){await navigator.share({title:'Michigan Fair Gaming endorsement',text:recordText(r)})}else{showRecord(recordText(r))}}catch(e){if(e.name!=='AbortError')showRecord(recordText(r))}});
+$('deleteSaved').addEventListener('click',()=>openSheet('confirmSheet'));
+$('confNo').addEventListener('click',()=>closeSheet('confirmSheet'));
+$('confYes').addEventListener('click',()=>{closeSheet('confirmSheet');try{localStorage.removeItem(STORE)}catch(e){}$('savedStatus').textContent='No saved endorsement on this device.';toast('Saved local endorsement deleted.')});
+try{const saved=JSON.parse(localStorage.getItem(STORE)||'null');if(saved){$('savedStatus').textContent='A saved endorsement exists on this device for '+saved.printedName+'.';$('fullName').value=saved.printedName||'';$('city').value=saved.city||'';$('zip').value=saved.zip||'';$('email').value=saved.email||'';if(saved.signaturePng){pendingSig=saved.signaturePng;hasInk=false;lastW=0;lastH=0;resizeCanvas();}}}
+catch(e){}
+})();
+</script>
+</body>
+</html>
