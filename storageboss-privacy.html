@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StorageBoss Privacy Policy</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; background: #0d143a; color: #e8ecf8; margin: 0; padding: 32px 20px 64px; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 30px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; color: #39c2c9; }
+  p, li { font-size: 16px; line-height: 1.65; }
+  .meta { color: #a8b4d8; font-size: 14px; margin-bottom: 24px; }
+  strong.lead { color: #39c2c9; }
+</style>
+</head>
+<body>
+<main>
+<h1>StorageBoss: Storage Analyzer Privacy Policy</h1>
+<p class="meta">Last updated: December 1, 2026<br>Developer: Rezin92002 · Contact: neurosync2026@gmail.com</p>
+
+<p><strong class="lead">Short version: your files never leave your phone.</strong> StorageBoss has no internet permission, no account, no ads, no analytics and no servers.</p>
+
+<h2>What StorageBoss reads</h2>
+<ul>
+  <li><strong>Your storage.</strong> With your permission (All files access, or a folder you pick), StorageBoss reads the names, sizes and dates of the files and folders on your phone's shared storage, SD card or USB drive, so it can measure them and draw them on the map. It opens a file's contents only to show you a preview, to check whether two files are exact duplicates when you ask, to check photos for blur and look-alikes when you open Photo cleanup, to check whether an installer (APK) file's app is already installed, or to hand the file to another app when you tap Open or Share.</li>
+  <li><strong>App sizes and last use.</strong> If you turn on Usage access, StorageBoss reads each app's size, data and cache from Android's own storage figures, and the date each app was last opened, so it can list apps you don't use. It does not read anything else about how you use apps.</li>
+  <li><strong>Free space.</strong> Once a day StorageBoss notes how much space is free on your phone.</li>
+</ul>
+
+<h2>What StorageBoss stores, and where</h2>
+<ul>
+  <li><strong>Folder sizes from your last scan</strong>, kept in StorageBoss's private storage on your phone so "What grew" can compare scans. Other apps cannot read them.</li>
+  <li><strong>Your settings</strong>, such as theme and view, in the same private storage.</li>
+  <li><strong>Photo check results:</strong> for each photo it has checked, a sharpness number and a short fingerprint used to spot look-alikes, so the next check is quicker. Not the photos themselves.</li>
+  <li><strong>What StorageBoss AI has learned:</strong> a small set of numbers (about twenty weights) that the on-phone cleanup model adjusts each time you choose Keep or Bin, or delete a file, plus how many choices it learned from. No file names, paths or pictures are stored for it. Settings › StorageBoss AI › Reset what it learned erases it.</li>
+  <li><strong>Boost Lab speed results:</strong> the time and four speed numbers of each test, the last 200. The test writes a temporary file in StorageBoss's private storage and removes it straight away.</li>
+  <li><strong>The Nurse's care log:</strong> when it did a round, what kind of care (for example "old screenshot moved to the recycle bin" or "Index Relief on"), the size, and the path of anything it moved or marked, so you can see and undo it. The last 500 entries.</li>
+  <li><strong>Index Relief markers:</strong> an empty file named <em>.nomedia</em> in each folder you relieve (or the Nurse relieves, if you turned that on). It only tells Android not to index the pictures in that folder; Undo removes it.</li>
+  <li><strong>Daily free-space readings</strong> (date, space used, total), up to about a year, for the storage forecast and the optional low-space alert.</li>
+  <li><strong>Folders you picked.</strong> When you pick a folder in Android's folder picker, Android remembers that StorageBoss may read it, so it can be scanned again from "Your folders". StorageBoss keeps no list of its own; tap Forget to take that access back, or remove it in Android's settings.</li>
+  <li><strong>The recycle bin.</strong> When you delete something, it is moved into a hidden folder named <em>.StorageMapBin</em> at the top of the same drive, and removed for good after 30 days or when you empty the bin.</li>
+</ul>
+<p>Uninstalling StorageBoss deletes its private storage. Android's automatic cloud backup is turned off for StorageBoss.</p>
+
+<h2>When information leaves your phone</h2>
+<p>StorageBoss cannot send anything over the internet. Things leave your phone only when you choose to:</p>
+<ul>
+  <li><strong>Open or Share:</strong> the file goes to the app you pick.</li>
+  <li><strong>Copy path:</strong> the folder path goes to your clipboard.</li>
+  <li><strong>Email us:</strong> the flag button opens your email app with our address and a subject filled in. You see and send the message yourself.</li>
+</ul>
+
+<h2>Changes to your files</h2>
+<p>StorageBoss changes files only when you ask: delete (to the recycle bin, or for good if you choose), restore, rename, move or new folder. Folders Android needs are locked.</p>
+
+<h2>Permissions</h2>
+<ul>
+  <li><strong>All files access</strong> (MANAGE_EXTERNAL_STORAGE): to measure every folder and to manage files when you ask. The "limited" version of the app does not ask for it.</li>
+  <li><strong>Storage</strong> (READ/WRITE_EXTERNAL_STORAGE, Android 10 and older only): the same, on older Android.</li>
+  <li><strong>Usage access</strong> (PACKAGE_USAGE_STATS): only to read app sizes and when each app was last opened. You turn it on in Android's Settings, and can turn it off any time.</li>
+  <li><strong>Notifications</strong> (POST_NOTIFICATIONS, Android 13 and newer): asked only if you turn on the low-space alert. StorageBoss sends no other notifications.</li>
+  <li><strong>Run at startup</strong> (RECEIVE_BOOT_COMPLETED): keeps the once-a-day free-space check scheduled after your phone restarts.</li>
+</ul>
+
+<h2>Purchases</h2>
+<p>StorageBoss Pro is a one-time purchase handled by Google Play. StorageBoss never sees your payment details.</p>
+
+<h2>Children</h2>
+<p>StorageBoss is not directed at children under 13 and does not knowingly collect information from anyone.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be posted at the same address with a new date.</p>
+
+<h2>Contact</h2>
+<p>neurosync2026@gmail.com</p>
+</main>
+</body>
+</html>
